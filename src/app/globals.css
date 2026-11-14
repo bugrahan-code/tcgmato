@@ -2,26 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.leaflet-container {
+  overflow: hidden !important;
+  background-color: #f8fafc !important; 
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* İL İSİM ETİKETLERİ */
+.leaflet-tooltip.il-etiketi {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.9), 0px 1px 4px rgba(0, 0, 0, 0.8) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  white-space: nowrap;
+}
+.leaflet-tooltip.il-etiketi::before {
+  display: none !important;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* BÖLGE İSİMLERİ (Saydam Gri) */
+.bolge-ismi {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(71, 85, 105, 0.5) !important; 
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: none !important; 
+  transition: all 0.3s ease;
+}
+.bolge-ismi.aktif {
+  color: rgba(51, 65, 85, 0.7) !important; 
+  font-size: 18px !important;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* POPUP STİLLERİ */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 300px !important;
+  max-height: 350px; 
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.leaflet-popup-content::-webkit-scrollbar {
+  width: 6px;
+}
+.leaflet-popup-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.leaflet-popup-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.il-popup-icerik {
+  padding: 12px 14px 14px;
+  font-family: inherit;
+}
+.il-popup-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.il-popup-oyun {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 6px;
+}
+.il-popup-oyun:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.il-popup-oyun-baslik {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.il-popup-oyun-meta {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: #64748b;
+  line-height: 1.3;
+  white-space: normal !important; 
+  word-wrap: break-word; 
+  display: flex;
+  flex-wrap: wrap; 
+  align-items: center;
+  gap: 2px 6px;
+}
+.il-popup-ilce {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.il-popup-materyal {
+  color: #475569;
+}
+.il-popup-hareket {
+  color: #475569;
+}
+.il-popup-ayrac {
+  color: #cbd5e1;
+}
+
+/* İLÇE NOKTALARI */
+.ilce-tooltip {
+  background: #1e293b !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+.ilce-tooltip::before {
+  border-top-color: #1e293b !important;
+}
+.gizli-etiket-marker {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
